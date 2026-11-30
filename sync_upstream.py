@@ -9,6 +9,11 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = {
+    'FlapPearLabs/minimax-toolkit': {
+        'bin/minimax': 'MiniMax/_toolkit.py',
+        'LICENSE': 'licenses/minimax-toolkit-LICENSE',
+        'README.md': 'upstream/minimax-toolkit-README.md',
+    },
     'GGBondHere/QingLongScripts': {
         'scripts/quark.py': 'Quark/quark.py',
         'docs/quark.md': 'upstream/quark.md',
@@ -133,6 +138,27 @@ def adapt_notifications(pending, manifest):
     text = text.replace('同目录需 log.py / get_env.py / sendNotify.py', '同目录需 log.py / get_env.py，另需 ../common/notify.py')
     save('gitee:liu-long068/QL_TimingScript', target, raw, text)
 
+def adapt_minimax(pending, manifest):
+    target = 'MiniMax/_toolkit.py'
+    raw = pending[target]
+    text = raw.decode('utf-8')
+    changes = {
+        '"timezone_offset": "28800",': '"timezone_offset": "28800",\n        "timezone_id": "Asia/Shanghai",',
+        '    max_retries = 2': '    max_retries = 2 if method == "GET" else 0',
+    }
+    for old, new in changes.items():
+        if text.count(old) != 1:
+            raise ValueError('MiniMax upstream protocol changed; review QingLong adaptation')
+        text = text.replace(old, new)
+    ast.parse(text, filename=target)
+    data = text.encode('utf-8')
+    pending[target] = data
+    info = manifest['FlapPearLabs/minimax-toolkit']['files'][target]
+    info['upstream_sha256'] = hashlib.sha256(raw).hexdigest()
+    info['sha256'] = hashlib.sha256(data).hexdigest()
+    info['adaptation'] = 'QingLong client: explicit Asia/Shanghai query; never retry POST. Uses local minimax_daily.py entry.'
+
+
 def get(url):
     with urlopen(Request(url, headers={'User-Agent': 'QingLong-MyScripts-sync'}), timeout=60) as response:
         return response.read()
@@ -150,11 +176,12 @@ def main():
                 ast.parse(data.decode('utf-8-sig'), filename=target)
             pending[target] = data
             manifest[repo]['files'][target] = {'source': source, 'sha256': hashlib.sha256(data).hexdigest()}
+    adapt_minimax(pending, manifest)
     collect_gitee(pending, manifest)
     adapt_notifications(pending, manifest)
     pending['upstream/manifest.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
     pending['requirements.txt'] = b'requests\nhttpx\npython-dotenv\n'
-    pending['.gitignore'] = b'__pycache__/\n*.pyc\n.env\nwb_*.json\nWORKBUDDY_ACCESS_TOKEN.txt\nworkbuddy_*state*.json\nworkbuddy_sign_retry.json\n'
+    pending['.gitignore'] = b'__pycache__/\n*.pyc\n.env\nwb_*.json\nWORKBUDDY_ACCESS_TOKEN.txt\nworkbuddy_*state*.json\nworkbuddy_sign_retry.json\nMiniMax/*.json\nMiniMax/state/\n.minimax/\n**/auth_profiles/\n**/auth/prod/\n'
     for target, data in pending.items():
         path = ROOT / target
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -163,7 +190,7 @@ def main():
         if (ROOT / new).is_file():
             (ROOT / old).unlink(missing_ok=True)
     (ROOT / 'ChinaMobile/sendNotify.py').unlink(missing_ok=True)
-    print('Synced Quark, WorkBuddy domestic and China Mobile Cloud. Upstream commits recorded.')
+    print('Synced Quark, WorkBuddy domestic, China Mobile Cloud and MiniMax Code. Upstream commits recorded.')
 
 if __name__ == '__main__':
     main()

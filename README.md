@@ -1,6 +1,6 @@
 # QingLong-MyScripts
 
-一个青龙订阅管理夸克、WorkBuddy 国内版和中国移动云盘，三者共用 common/notify.py，每 6 小时检查上游。
+一个青龙订阅管理夸克、WorkBuddy 国内版、中国移动云盘及 MiniMax Code 国内版，共用 common/notify.py，每 6 小时检查上游。
 
 ## 目录
 
@@ -11,6 +11,8 @@
     ChinaMobile/中国移动云盘.py
     ChinaMobile/log.py                日志收集
     ChinaMobile/get_env.py            环境变量读取
+    MiniMax/minimax_daily.py         每日积分签到及一次性授权入口
+    MiniMax/_toolkit.py              上游 OAuth 与网关客户端
     licenses/                        原作者许可证
     upstream/                        声明、说明、来源校验
 
@@ -22,11 +24,11 @@
 
 白名单：
 
-    Quark/|WorkBuddy/workbuddy_daily|ChinaMobile/
+    Quark/|WorkBuddy/workbuddy_daily|ChinaMobile/|MiniMax/minimax_daily
 
 依赖文件（必须更新，保证拉取公共模块）：
 
-    (^|/)(common/notify|workbuddy_login|log|get_env)\.py$
+    (^|/)(common/notify|workbuddy_login|log|get_env|_toolkit)\.py$
 
 先保存依赖设置，再运行订阅。完成后在同一订阅目录下确认 common/notify.py 存在，再运行业务任务。不要在更新过程中运行任务。
 
@@ -36,9 +38,9 @@
 
 ## 公共 Bark 通知
 
-三个脚本统一调用 common/notify.py。配置优先级：BARK（官方设备 Key）→ BARK_URL → BARK_PUSH（完整服务器/设备 Key 地址），已有 BARK 可直接复用。凭证只填青龙，不提交公开仓库。
+四个服务统一调用 common/notify.py。配置优先级：BARK（官方设备 Key）→ BARK_URL → BARK_PUSH（完整服务器/设备 Key 地址），已有 BARK 可直接复用。凭证只填青龙，不提交公开仓库。
 
-正文要求保存到 Bark 历史，分别使用“夸克网盘”“WorkBuddy”“移动云盘”分组。优先完整发一条，仅服务器明确返回消息过大时分段；超时等结果不确定的失败不自动重发。旧消息不补存。
+正文要求保存到 Bark 历史，分别使用“夸克网盘”“WorkBuddy”“移动云盘”“MiniMax Code”分组。优先完整发一条，仅服务器明确返回消息过大时分段；超时等结果不确定的失败不自动重发。旧消息不补存。
 
 配置直接 Bark 后，WorkBuddy 和夸克不重复走青龙面板通知；未配置时保留其原面板渠道，移动云盘也尝试运行环境提供的 QLAPI。移动云盘旧 sendNotify.py 的其他通知渠道变量不再读取；WorkBuddy 独立配置的其他非 Bark 渠道仍保留。
 
@@ -66,3 +68,18 @@
 仅适配通知接入，其余业务沿用上游；移动云盘包括任务、上传与活动巡检，不仅签到。upstream/manifest.json 记录来源提交、原始及适配后 SHA256。
 
 Actions 可手动运行同步；定时可能延迟，长期无活动可能需重新启用。每次同步重新应用公共通知接入，并运行无账号、无真实推送的模拟测试。请遵守平台及原作者声明，不用于收费包装或引流。
+
+
+## MiniMax Code 每日积分签到（国内版）
+
+来源：[FlapPearLabs/minimax-toolkit](https://github.com/FlapPearLabs/minimax-toolkit)，保留 MIT 许可证。新增 MiniMax/minimax_daily.py 青龙入口，登录、续期与网关调用复用上游 _toolkit.py，通知使用同一公共模块。完整分步配置见 [MiniMax/README.md](MiniMax/README.md)。
+
+不需要抓 Cookie。先在青龙添加 MINIMAX_STATE_DIR=/ql/data/minimax-code，确认目录位于持久化可写数据卷。临时任务运行以下命令，在日志中打开官方授权链接并确认，成功后禁用临时登录任务：
+
+    task caozzzzz_QingLong-MyScripts_main/MiniMax/minimax_daily.py --login main
+
+正式任务先带 --check 查询状态；确认后去掉 --check，推荐北京时间 17 9 * * *：
+
+    task caozzzzz_QingLong-MyScripts_main/MiniMax/minimax_daily.py
+
+凭据保存在 MINIMAX_STATE_DIR，自动续期，不提交 GitHub。优先确认今日可领再请求领取，之后回读；不重复加算 bonus_points。现阶段通过模拟测试和自动同步验证，尚未使用真实账号确认在线领取结果。

@@ -6,6 +6,7 @@ on:
       - '.github/workflows/sync.yml'
       - 'sync_upstream.py'
       - 'common/**'
+      - 'MiniMax/**'
       - 'tests/**'
   schedule:
     - cron: '23 */6 * * *'
