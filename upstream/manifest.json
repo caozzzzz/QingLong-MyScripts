@@ -1,4 +1,23 @@
 {
+  "FlapPearLabs/minimax-toolkit": {
+    "commit": "ecb2cc0ecba9146503360325fa8aa2ded32ec771",
+    "files": {
+      "MiniMax/_toolkit.py": {
+        "source": "bin/minimax",
+        "sha256": "621543800c70532c117a6f56693a1ce71367f9696cf68edcd04c3396c4ab5b7c",
+        "upstream_sha256": "96d48f163ff9811739f0d65c68b44ef8959f6ecd1847de08c51c089cc3ccd167",
+        "adaptation": "QingLong client: explicit Asia/Shanghai query; never retry POST. Uses local minimax_daily.py entry."
+      },
+      "licenses/minimax-toolkit-LICENSE": {
+        "source": "LICENSE",
+        "sha256": "f13de970a8ca93eb2a24f0bdcef7316a57c7d8eb9a98290b7201f08f1c01af81"
+      },
+      "upstream/minimax-toolkit-README.md": {
+        "source": "README.md",
+        "sha256": "b65eeacd4d50ece999d55021db656c556c818816101a937551dfb9b9cc88df6c"
+      }
+    }
+  },
   "GGBondHere/QingLongScripts": {
     "commit": "79238495c2489b52a6cc001ba9d6703ae6d57955",
     "files": {
@@ -19,12 +38,12 @@
     }
   },
   "L0NE-6/WorkBuddy-Daily": {
-    "commit": "4f5ba4ccb122d1697e7ba8facb27738e2c8c1b9e",
+    "commit": "71bc8fe42a02c00e94b069c9da518f9c13422bf4",
     "files": {
       "WorkBuddy/workbuddy_daily.py": {
         "source": "workbuddy_daily.py",
-        "sha256": "ad9b6eff6d58c9a843f3ded142cc69fde8311a17fb5950b6f58fcc190f3f35d4",
-        "upstream_sha256": "536363abdabf4f658032b584a62092d5b5ad3ba95fea9f016f648460a91956e1",
+        "sha256": "b3398712785bcbfbe74ccad58d263c9294d66f939aa2ac4bea5736058e1b8b78",
+        "upstream_sha256": "f85974b06ef05b8692c8adf045dfac8b37039de2b8fa992d63f0ac8424e92ee9",
         "adaptation": "Shared common/notify.py: single-first archived Bark, service groups"
       },
       "WorkBuddy/workbuddy_login.py": {
