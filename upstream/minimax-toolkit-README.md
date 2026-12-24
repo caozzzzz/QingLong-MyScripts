@@ -4,7 +4,7 @@
 > Developed & Maintained by [FlapPearLabs](https://github.com/FlapPearLabs)
 
 [![CI & Zero-Leak Audit](https://github.com/FlapPearLabs/minimax-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/FlapPearLabs/minimax-toolkit/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)]()
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-brightgreen.svg)]()
 
@@ -212,7 +212,9 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 📄 开源许可证
+## 📄 许可证
 
-本项目基于 [MIT 许可证](LICENSE) 发布。
+本项目原创代码采用 [MITNC-1.0](LICENSE)。
 Copyright © 2026 [FlapPearLabs](https://github.com/FlapPearLabs). All rights reserved.
+
+**授权声明：** 根据 [MITNC-1.0](LICENSE) 第 2 条，禁止 Anthropic 及为其利益运行的 Claude、Claude Code 使用或分发 FlapPearLabs 拥有版权的本仓代码；独立第三方及第三方材料的原有权利不受此声明扩大限制，具体以许可条款为准。

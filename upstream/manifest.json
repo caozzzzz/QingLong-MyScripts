@@ -1,6 +1,6 @@
 {
   "FlapPearLabs/minimax-toolkit": {
-    "commit": "ecb2cc0ecba9146503360325fa8aa2ded32ec771",
+    "commit": "757d1ef535dd74a16aaaf8efbd722e183d78e4f7",
     "files": {
       "MiniMax/_toolkit.py": {
         "source": "bin/minimax",
@@ -10,11 +10,11 @@
       },
       "licenses/minimax-toolkit-LICENSE": {
         "source": "LICENSE",
-        "sha256": "f13de970a8ca93eb2a24f0bdcef7316a57c7d8eb9a98290b7201f08f1c01af81"
+        "sha256": "2ad77782cf70ec4e5686fafe054be7046abfbc75a05251284d7a5969ec057b1a"
       },
       "upstream/minimax-toolkit-README.md": {
         "source": "README.md",
-        "sha256": "b65eeacd4d50ece999d55021db656c556c818816101a937551dfb9b9cc88df6c"
+        "sha256": "7f4854ddd79b9e6bb25f0655c0e11ec530ca91a879990dcae5ccd7c63d1debf6"
       }
     }
   },
