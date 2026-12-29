@@ -38,12 +38,12 @@
     }
   },
   "L0NE-6/WorkBuddy-Daily": {
-    "commit": "f4277392494dc23a52af1d9a33ca8a522e84e81c",
+    "commit": "5d8739adf403c2ee8317f0ee8acea6c7e333f9a4",
     "files": {
       "WorkBuddy/workbuddy_daily.py": {
         "source": "workbuddy_daily.py",
-        "sha256": "9cddc074a2e76eb75fa8cd9c874aaf7bfaeffc9990df8db60d3ddc4dc34261ff",
-        "upstream_sha256": "dbec1ca571587342097c9f7ef4ee7a3ff4b48b2b9325d6d28109269d95ca18b9",
+        "sha256": "7ce1a04eac1ac77fbda4001e7a4376eb917a1adcf8297ce7e6f510325b4c34c3",
+        "upstream_sha256": "534b956c14cfbd81428f2de4e2aa2c5e9ab94add9c06a3cb349aea3531e7a2ba",
         "adaptation": "Shared common/notify.py: single-first archived Bark, service groups"
       },
       "WorkBuddy/workbuddy_login.py": {
