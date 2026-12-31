@@ -38,17 +38,17 @@
     }
   },
   "L0NE-6/WorkBuddy-Daily": {
-    "commit": "5d8739adf403c2ee8317f0ee8acea6c7e333f9a4",
+    "commit": "d464bdefe671867f33f115c13a1c44c459cb617e",
     "files": {
       "WorkBuddy/workbuddy_daily.py": {
         "source": "workbuddy_daily.py",
-        "sha256": "7ce1a04eac1ac77fbda4001e7a4376eb917a1adcf8297ce7e6f510325b4c34c3",
-        "upstream_sha256": "534b956c14cfbd81428f2de4e2aa2c5e9ab94add9c06a3cb349aea3531e7a2ba",
+        "sha256": "00922e2a561ede64c500900364e9bb81d5d511d1fd13fce57c7c7f1138197bf4",
+        "upstream_sha256": "053652c6d5ffaea83edb450b2bebd6c3dbccf3ea9db3f0513af2cab60aeb22dd",
         "adaptation": "Shared common/notify.py: single-first archived Bark, service groups"
       },
       "WorkBuddy/workbuddy_login.py": {
         "source": "workbuddy_login.py",
-        "sha256": "a7d2a51d04503389315a15cb71272ee7b45b40b95713e56ff005a3b141b552c4"
+        "sha256": "32ab867692ef6ff2b32c1bbcdd46048adccff288b02027d7f8d78ba03c7bffef"
       },
       "licenses/WorkBuddy-Daily-LICENSE": {
         "source": "LICENSE",
